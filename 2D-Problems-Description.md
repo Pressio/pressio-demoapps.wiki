@@ -1,4 +1,4 @@
-### Euler Smooth
+## Euler Smooth
 - Mesh:
 ```
 python create_full_mesh_for.py --problem euler2dsmooth_s{3,7} -n Nx Ny --outDir ...
@@ -20,7 +20,8 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 - Domain is [-1,1]^2 with periodic BC
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
 
-### Sedov Version 1 (full version, no symmetry use)
+
+## Sedov Version 1 (full version, no symmetry use)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem sedov2d_s{3,7} -n Nx Ny --outDir ...
@@ -46,7 +47,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 - Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
 
 
-### Sedov Version 2 (exploit symmetry to simulate only one quadrant)
+## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem sedov2dsym_s{3,7} -n Nx Ny --outDir ...
@@ -69,7 +70,8 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
   - `r>R   `: `\rho =1, u = 0, v = 0, p = 2.5e-5`
 - Domain is [0.0, 1.2]^2 with reflective BC on `y=0` and `x=0` and homogeneous Neumann for `x=1.2` and `y=1.2`
 
-### Riemann
+
+## Riemann
 - Mesh:
 ```
 python create_full_mesh_for.py --problem riemann2d_s{3,7} -n Nx Ny --outDir ...
@@ -103,8 +105,8 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - `x>0.8,  y<0.8`: `\rho = 0.5323, u = 0, v = 1.206, p = 0.3`
 
 
-### Double Mach reflection
+## Double Mach reflection
 - coming soon
 
-### Wind tunnel with step
+## Wind tunnel with step
 - coming soon
