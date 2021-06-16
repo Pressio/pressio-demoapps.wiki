@@ -1,0 +1,110 @@
+### Euler Smooth
+- Mesh:
+```
+python create_full_mesh_for.py --problem euler2dsmooth_s{3,7} -n Nx Ny --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler2d::PeriodicSmooth;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
+```
+- IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
+- Domain is [-1,1]^2 with periodic BC
+- Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
+
+### Sedov Version 1 (full version, no symmetry use)
+- Mesh:
+```
+python create_full_mesh_for.py --problem sedov2d_s{3,7} -n Nx Ny --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler2d::SedovFull;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
+```
+- IC is a high pressure concentrated small spherical region of radius `R = 2. * min(dx, dy)`
+  - `r<=R`:  `\rho =1, u = 0, v = 0, p = (\gamma-1)/(pi*R*R)`
+  - `r>R   `: `\rho =1, u = 0, v = 0, p = 5e-5`
+
+ `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
+- Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
+
+
+### Sedov Version 2 (exploit symmetry to simulate only one quadrant)
+- Mesh:
+```
+python create_full_mesh_for.py --problem sedov2dsym_s{3,7} -n Nx Ny --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler2d::SedovSymmetry;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
+```
+- IC involves a small spherical region of radius `R = 3. * min(dx, dy)` with high pressure
+  - `r<=R`:  `\rho =1, u = 0, v = 0, p = ((\gamma-1)*0.851072)/(pi R^2)`
+  - `r>R   `: `\rho =1, u = 0, v = 0, p = 2.5e-5`
+- Domain is [0.0, 1.2]^2 with reflective BC on `y=0` and `x=0` and homogeneous Neumann for `x=1.2` and `y=1.2`
+
+### Riemann
+- Mesh:
+```
+python create_full_mesh_for.py --problem riemann2d_s{3,7} -n Nx Ny --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler2d::Riemann;
+constexpr auto icId   = /*integer to set IC: 1,2, see below*/
+auto problem          = pda::createProblemEigen(meshObj, probId, order, icId);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+icId    = # integer to set IC: 1,2, see below
+problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
+```
+- Domain is [0.0, 1.0]^2 with homogeneous Neumann on all boundaries
+- various initial conditions are supported:
+  - IC when icId==1:
+    - `x>=0.5, y>=0.5`: `\rho = 0.5313, u = 0, v = 0, p = 0.4`
+    - `x<0.5,  y>=0.5`:  `\rho = 1, u = 0.7276., v = 0, p = 1`
+    - `x<0.5,  y<0.5`:  `\rho = 0.8, u = 0, v = 0., p = 1`
+    - `x>0.5,  y<0.5`:  `\rho = 1., u = 0, v = 0.7276, p = 1`
+  - IC when icId==2:
+    - `x>=0.8, y>=0.8`: `\rho = 1.5, u = 0, v = 0, p = 1.5`
+    - `x<0.8,  y>=0.8`:  `\rho = 0.5323, u = 1.206, v = 0, p = 0.3`
+    - `x<0.8,  y<0.8`: `\rho = 0.138, u = 1.206, v = 1.206, p = 0.029`
+    - `x>0.8,  y<0.8`: `\rho = 0.5323, u = 0, v = 1.206, p = 0.3`
+
+
+### Double Mach reflection
+- coming soon
+
+### Wind tunnel with step
+- coming soon
