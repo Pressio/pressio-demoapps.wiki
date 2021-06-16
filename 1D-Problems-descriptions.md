@@ -1,0 +1,90 @@
+### Linear advection
+- Mesh:
+```
+python create_full_mesh_for.py --problem linadv1d_s{3,7} -n N --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order = /*value from pda::ReconstructionType*/;
+auto problem         = pda::createPeriodicLinearAdvection1dEigen(meshObj, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createPeriodicLinearAdvection1d(meshObj, order)
+```
+- IC: `\phi = sin(\pi x)`
+- Domain is [-1,1] with periodic BC
+
+
+### Euler Smooth
+- Mesh:
+```
+python create_full_mesh_for.py --problem euler1dsmooth_s{3,7} -n N --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler1d::PeriodicSmooth;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
+```
+- IC: `\rho = 1 + 0.2*sin(\pi x), u = 1, p = 1`
+- Domain is [-1,1] with periodic BC
+- Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
+
+
+### Sod
+- Mesh:
+```
+python create_full_mesh_for.py --problem sod1d_s{3,7} -n N --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler1d::Sod;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
+```
+- IC:
+  - `x<=0`: `\rho =1, u= 1, p = 1`
+  - `x>0   `: `\rho =0.125, u= 1, p = 0.1`
+- Domain is [-0.5, 0.5] with homogeneous Neumann BC
+
+
+### Lax
+- Mesh:
+```
+python create_full_mesh_for.py --problem lax1d_s{3,7} -n N --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Euler1d::Lax;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.ReconstructionType
+problem = pda.createProblem(meshObj, pda.Euler1d.Lax, order)
+```
+- IC:
+  - `x<=0`: `\rho = 0.445,  u = 0.698, p = 3.528`
+  - `x>0   `: `\rho = 0.5, u = 0., p = 0.571`
+- Domain is [-5.0, 5.0] with homogeneous Neumann BC
