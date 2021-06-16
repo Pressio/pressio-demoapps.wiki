@@ -6,14 +6,15 @@ python create_full_mesh_for.py --problem linadv1d_s{3,7} -n N --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order = /*value from pda::ReconstructionType*/;
-auto problem         = pda::createPeriodicLinearAdvection1dEigen(meshObj, order);
+constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto probId = pda::Advection1d::PeriodicLinear;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.ReconstructionType
-problem = pda.createPeriodicLinearAdvection1d(meshObj, order)
+problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 ```
 - IC: `\phi = sin(\pi x)`
 - Domain is [-1,1] with periodic BC
