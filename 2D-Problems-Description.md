@@ -19,6 +19,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 - IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
 - Domain is [-1,1]^2 with periodic BC
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
+- Typically, integration is performed over `t \in (0, 2.)`.
 
 
 ## Sedov Version 1 (full version, no symmetry use)
