@@ -1,4 +1,4 @@
-### Linear advection
+## Linear advection
 - Mesh:
 ```
 python create_full_mesh_for.py --problem linadv1d_s{3,7} -n N --outDir ...
@@ -19,7 +19,7 @@ problem = pda.createPeriodicLinearAdvection1d(meshObj, order)
 - Domain is [-1,1] with periodic BC
 
 
-### Euler Smooth
+## Euler Smooth
 - Mesh:
 ```
 python create_full_mesh_for.py --problem euler1dsmooth_s{3,7} -n N --outDir ...
@@ -42,7 +42,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
 
 
-### Sod
+## Sod
 - Mesh:
 ```
 python create_full_mesh_for.py --problem sod1d_s{3,7} -n N --outDir ...
@@ -66,7 +66,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 - Domain is [-0.5, 0.5] with homogeneous Neumann BC
 
 
-### Lax
+## Lax
 - Mesh:
 ```
 python create_full_mesh_for.py --problem lax1d_s{3,7} -n N --outDir ...
