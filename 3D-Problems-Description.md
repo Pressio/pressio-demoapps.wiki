@@ -1,4 +1,4 @@
-Currently, 3D problems can only support first order, but we are working on extending this to higher order. We will update this documentation soon.
+Currently, 3D problems only support first order reconstruction, but we are working on higher order. We will update this documentation soon.
 
 ## Euler Smooth
 - Mesh:
