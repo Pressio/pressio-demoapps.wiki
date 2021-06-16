@@ -46,6 +46,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 
  `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
 - Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
+- Typically, integration is performed over `t \in (0, 1.)`.
 
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
@@ -70,6 +71,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
   - `r<=R`:  `\rho =1, u = 0, v = 0, p = ((\gamma-1)*0.851072)/(pi R^2)`
   - `r>R   `: `\rho =1, u = 0, v = 0, p = 2.5e-5`
 - Domain is [0.0, 1.2]^2 with reflective BC on `y=0` and `x=0` and homogeneous Neumann for `x=1.2` and `y=1.2`
+- Typically, integration is performed over `t \in (0, 1.)`.
 
 
 ## Riemann
@@ -104,6 +106,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - `x<0.8,  y>=0.8`:  `\rho = 0.5323, u = 1.206, v = 0, p = 0.3`
     - `x<0.8,  y<0.8`: `\rho = 0.138, u = 1.206, v = 1.206, p = 0.029`
     - `x>0.8,  y<0.8`: `\rho = 0.5323, u = 0, v = 1.206, p = 0.3`
+- Typically, integration is performed over `t \in (0, 0.6)`.
 
 
 ## Double Mach reflection
