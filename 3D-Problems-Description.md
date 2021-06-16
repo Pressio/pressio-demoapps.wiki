@@ -1,0 +1,47 @@
+Currently, 3D problems can only support first order, but we are working on extending this to higher order. We will update this documentation soon.
+
+## Euler Smooth
+- Mesh:
+```
+python create_full_mesh_for.py --problem euler3dsmooth_s3 -n Nx Ny Nz --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = pda::ReconstructionType::firstOrder;
+constexpr auto probId = pda::Euler3d::PeriodicSmooth;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = pda.ReconstructionType.firstOrder
+problem = pda.createProblem(meshObj, pda.Euler3d.PeriodicSmooth, order)
+```
+- IC: `\rho = 1 + 0.2*sin(\pi (x+y+z)), u = 1, v = 1, w = 1, p = 1`
+- Domain is [-1,1]^3 with periodic BC
+- Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y+z - 3 t))`
+
+
+## Sedov (exploit symmetry to simulate only 1/8)
+- Mesh:
+```
+python create_full_mesh_for.py --problem sedov3dsym_s3 -n Nx Ny Nz --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = pda::ReconstructionType::firstOrder;
+constexpr auto probId = pda::Euler3d::SedovSymmetry;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = pda.ReconstructionType::firstOrder
+problem = pda.createProblem(meshObj, pda.Euler3d.SedovSymmetry, order)
+```
+- IC involves a small spherical region of radius `R = 3. * min(dx, dy)` with high pressure
+  - `r<=R`:  `\rho = 1, u = 0, v = 0, p = (4 (\gamma-1) 0.851072)/(4 pi R^3)`
+  - `r>R   `: `\rho = 1, u = 0, v = 0, p = 2.5e-5`
+- Domain is [0.0, 1.2]^3 with reflective BC on `x=y=z=0`, and homogeneous Neumann on the others.
