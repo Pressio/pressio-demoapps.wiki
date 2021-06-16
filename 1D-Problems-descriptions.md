@@ -18,6 +18,7 @@ problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 ```
 - IC: `\phi = sin(\pi x)`
 - Domain is [-1,1] with periodic BC
+- Typically, integration is performed over `t \in (0, 2)`.
 
 
 ## Euler Smooth
@@ -41,6 +42,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 - IC: `\rho = 1 + 0.2*sin(\pi x), u = 1, p = 1`
 - Domain is [-1,1] with periodic BC
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
+- Typically, integration is performed over `t \in (0, 2)`.
 
 
 ## Sod
@@ -65,6 +67,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
   - `x<=0`: `\rho =1, u= 1, p = 1`
   - `x>0   `: `\rho =0.125, u= 1, p = 0.1`
 - Domain is [-0.5, 0.5] with homogeneous Neumann BC
+- Typically, integration is performed over `t \in (0, 0.2)`.
 
 
 ## Lax
@@ -89,3 +92,4 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Lax, order)
   - `x<=0`: `\rho = 0.445,  u = 0.698, p = 3.528`
   - `x>0   `: `\rho = 0.5, u = 0., p = 0.571`
 - Domain is [-5.0, 5.0] with homogeneous Neumann BC
+- Typically, integration is performed over `t \in (0, 1.3)`.
