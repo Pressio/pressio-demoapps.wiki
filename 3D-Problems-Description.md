@@ -21,6 +21,7 @@ problem = pda.createProblem(meshObj, pda.Euler3d.PeriodicSmooth, order)
 - IC: `\rho = 1 + 0.2*sin(\pi (x+y+z)), u = 1, v = 1, w = 1, p = 1`
 - Domain is [-1,1]^3 with periodic BC
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y+z - 3 t))`
+- Typically, integration is performed over `t \in (0, 2.)`.
 
 
 ## Sedov (exploit symmetry to simulate only 1/8)
@@ -45,3 +46,4 @@ problem = pda.createProblem(meshObj, pda.Euler3d.SedovSymmetry, order)
   - `r<=R`:  `\rho = 1, u = 0, v = 0, p = (4 (\gamma-1) 0.851072)/(4 pi R^3)`
   - `r>R   `: `\rho = 1, u = 0, v = 0, p = 2.5e-5`
 - Domain is [0.0, 1.2]^3 with reflective BC on `x=y=z=0`, and homogeneous Neumann on the others.
+- Typically, integration is performed over `t \in (0, 1.)`.
