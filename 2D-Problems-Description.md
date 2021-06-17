@@ -22,7 +22,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 - Typically, integration is performed for `t \in (0, 2.)`.
 
 
-## Sedov Version 1 (full version, no symmetry use)
+## Sedov Version 1 (full wave simulated, no symmetry exploited)
 - [Reference source](https://www.researchgate.net/publication/260967068_GENASIS_General_Astrophysical_Simulation_System_I_Refinable_Mesh_and_Nonrelativistic_Hydrodynamics)
 - Mesh:
 ```
