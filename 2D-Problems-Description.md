@@ -23,6 +23,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 
 
 ## Sedov Version 1 (full version, no symmetry use)
+- [Reference source](https://www.researchgate.net/publication/260967068_GENASIS_General_Astrophysical_Simulation_System_I_Refinable_Mesh_and_Nonrelativistic_Hydrodynamics)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem sedov2d_s{3,7} -n Nx Ny --outDir ...
