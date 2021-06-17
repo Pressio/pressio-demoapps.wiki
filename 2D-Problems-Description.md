@@ -19,7 +19,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 - IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
 - Domain is [-1,1]^2 with periodic BC
 - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
-- Typically, integration is performed over `t \in (0, 2.)`.
+- Typically, integration is performed for `t \in (0, 2.)`.
 
 
 ## Sedov Version 1 (full version, no symmetry use)
@@ -47,7 +47,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 
  `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
 - Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
-- Typically, integration is performed over `t \in (0, 1.)`.
+- Typically, integration is performed for `t \in (0, 1.)`.
 
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
@@ -73,7 +73,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
   - `r<=R`:  `\rho =1, u = 0, v = 0, p = ((\gamma-1)*0.851072)/(pi R^2)`
   - `r>R   `: `\rho =1, u = 0, v = 0, p = 2.5e-5`
 - Domain is [0.0, 1.2]^2 with reflective BC on `y=0` and `x=0` and homogeneous Neumann for `x=1.2` and `y=1.2`
-- Typically, integration is performed over `t \in (0, 1.)`.
+- Typically, integration is performed for `t \in (0, 1.)`.
 
 
 ## Riemann
@@ -103,14 +103,14 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - `x<0.5,  y>=0.5`:  `\rho = 1, u = 0.7276., v = 0, p = 1`
     - `x<0.5,  y<0.5`:  `\rho = 0.8, u = 0, v = 0., p = 1`
     - `x>0.5,  y<0.5`:  `\rho = 1., u = 0, v = 0.7276, p = 1`
-    - Time integration is performed over `t \in (0, 0.2)`.
+    - Time integration is performed for `t \in (0, 0.2)`.
 
   - IC when icId==2 which is configuration 3 of [this paper](http://www.amsc-ouc.ac.cn/Files/Papers/2016_Don_Hybrid%20Compact-WENO%20finite%20difference%20scheme%20with%20conjugate%20Fourier%20shock%20detection%20algorithm%20for%20hyperbolic%20conservation%20laws.pdf):
     - `x>=0.8, y>=0.8`: `\rho = 1.5, u = 0, v = 0, p = 1.5`
     - `x<0.8,  y>=0.8`:  `\rho = 0.5323, u = 1.206, v = 0, p = 0.3`
     - `x<0.8,  y<0.8`: `\rho = 0.138, u = 1.206, v = 1.206, p = 0.029`
     - `x>0.8,  y<0.8`: `\rho = 0.5323, u = 0, v = 1.206, p = 0.3`
-    - Time integration is performed over `t \in (0, 0.8)`.
+    - Time integration is performed for `t \in (0, 0.8)`.
 
 
 ## Double Mach reflection
