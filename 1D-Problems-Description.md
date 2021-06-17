@@ -22,6 +22,7 @@ problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 
 
 ## Euler Smooth
+- [Reference source](https://www.proquest.com/openview/ef6ab9a87e7563ad18e56c2f95f624d8/1?pq-origsite=gscholar&cbl=2032364)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem euler1dsmooth_s{3,7} -n N --outDir ...
