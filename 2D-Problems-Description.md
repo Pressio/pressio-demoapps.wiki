@@ -98,12 +98,12 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 ```
 - Domain is [0.0, 1.0]^2 with homogeneous Neumann on all boundaries
 - various initial conditions are supported:
-  - IC when icId==1:
+  - IC when icId==1 taken from [page 15 here](https://www.researchgate.net/publication/269636534_A_Compact_Third-Order_Gas-Kinetic_Scheme_for_Compressible_Euler_and_Navier-Stokes_Equations):
     - `x>=0.5, y>=0.5`: `\rho = 0.5313, u = 0, v = 0, p = 0.4`
     - `x<0.5,  y>=0.5`:  `\rho = 1, u = 0.7276., v = 0, p = 1`
     - `x<0.5,  y<0.5`:  `\rho = 0.8, u = 0, v = 0., p = 1`
     - `x>0.5,  y<0.5`:  `\rho = 1., u = 0, v = 0.7276, p = 1`
-  - IC when icId==2:
+  - IC when icId==2 taken from [here](http://www.amsc-ouc.ac.cn/Files/Papers/2016_Don_Hybrid%20Compact-WENO%20finite%20difference%20scheme%20with%20conjugate%20Fourier%20shock%20detection%20algorithm%20for%20hyperbolic%20conservation%20laws.pdf):
     - `x>=0.8, y>=0.8`: `\rho = 1.5, u = 0, v = 0, p = 1.5`
     - `x<0.8,  y>=0.8`:  `\rho = 0.5323, u = 1.206, v = 0, p = 0.3`
     - `x<0.8,  y<0.8`: `\rho = 0.138, u = 1.206, v = 1.206, p = 0.029`
