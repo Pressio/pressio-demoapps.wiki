@@ -18,7 +18,7 @@ problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 ```
 - IC: `\phi = sin(\pi x)`
 - Domain is [-1,1] with periodic BC
-- Typically, integration is performed over `t \in (0, 2)`.
+- Typically, integration is performed over `t \in (0, 2 k)` where k is 1 or 2 or 3 ...
 
 
 ## Euler Smooth
