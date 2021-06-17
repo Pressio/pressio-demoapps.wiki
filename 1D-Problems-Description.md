@@ -73,6 +73,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 
 
 ## Lax
+- [Reference source](https://www.researchgate.net/publication/274407416_Finite_Difference_Hermite_WENO_Schemes_for_Hyperbolic_Conservation_Laws)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem lax1d_s{3,7} -n N --outDir ...
