@@ -1,6 +1,7 @@
 Currently, 3D problems only support first order reconstruction, but we are working on higher order. We will update this documentation soon.
 
 ## Euler Smooth
+- [Reference source](https://www.sciencedirect.com/science/article/pii/S0021999117307830)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem euler3dsmooth_s3 -n Nx Ny Nz --outDir ...
