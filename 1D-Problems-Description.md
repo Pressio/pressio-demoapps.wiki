@@ -47,6 +47,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 
 
 ## Sod
+- [Reference source](https://iopscience.iop.org/article/10.1086/317361)
 - Mesh:
 ```
 python create_full_mesh_for.py --problem sod1d_s{3,7} -n N --outDir ...
