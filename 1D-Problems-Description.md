@@ -95,4 +95,4 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Lax, order)
   - `x<=0`: `\rho = 0.445,  u = 0.698, p = 3.528`
   - `x>0   `: `\rho = 0.5, u = 0., p = 0.571`
 - Domain is [-5.0, 5.0] with homogeneous Neumann BC
-- Typically, integration is performed over `t \in (0, 1.3)`.
+- Time integration is performed over `t \in (0, 1.3)`.
