@@ -6,14 +6,14 @@ python create_full_mesh_for.py --problem linadv1d_s{3,7} -n N --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value of pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Advection1d::PeriodicLinear;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 ```
 - IC: `\phi = sin(\pi x)`
@@ -30,14 +30,14 @@ python create_full_mesh_for.py --problem euler1dsmooth_s{3,7} -n N --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::PeriodicSmooth;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 ```
 - IC: `\rho = 1 + 0.2*sin(\pi x), u = 1, p = 1`
@@ -55,14 +55,14 @@ python create_full_mesh_for.py --problem sod1d_s{3,7} -n N --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::Sod;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 ```
 - IC:
@@ -81,14 +81,14 @@ python create_full_mesh_for.py --problem lax1d_s{3,7} -n N --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::Lax;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.Lax, order)
 ```
 - IC:
