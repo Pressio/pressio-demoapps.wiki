@@ -6,14 +6,14 @@ python create_full_mesh_for.py --problem euler2dsmooth_s{3,7} -n Nx Ny --outDir 
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::PeriodicSmooth;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 ```
 - IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
@@ -31,14 +31,14 @@ python create_full_mesh_for.py --problem sedov2d_s{3,7} -n Nx Ny --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::SedovFull;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 ```
 - IC is a high pressure concentrated small spherical region of radius `R = 2. * min(dx, dy)`
@@ -59,14 +59,14 @@ python create_full_mesh_for.py --problem sedov2dsym_s{3,7} -n Nx Ny --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::SedovSymmetry;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
 ```
 - IC involves a small spherical region of radius `R = 3. * min(dx, dy)` with high pressure
@@ -84,7 +84,7 @@ python create_full_mesh_for.py --problem riemann2d_s{3,7} -n Nx Ny --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = /*value from pda::ReconstructionType*/;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::Riemann;
 constexpr auto icId   = /*integer to set IC: 1,2, see below*/
 auto problem          = pda::createProblemEigen(meshObj, probId, order, icId);
@@ -92,7 +92,7 @@ auto problem          = pda::createProblemEigen(meshObj, probId, order, icId);
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = # value from pda.ReconstructionType
+order   = # value from pda.InviscidFluxReconstruction
 icId    = # integer to set IC: 1,2, see below
 problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 ```
