@@ -1,4 +1,5 @@
-Currently, 3D problems only support first order reconstruction, but we are working on higher order. We will update this documentation soon.
+Currently, 3D problems only support first order reconstruction, but we are working on higher order. <br>
+We will update this documentation when that is ready.
 
 ## Euler Smooth
 - [Reference source](https://www.sciencedirect.com/science/article/pii/S0021999117307830): note that in the original paper, they used v = -0.5, while we use v = 1 (see IC below)
