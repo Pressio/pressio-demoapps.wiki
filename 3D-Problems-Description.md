@@ -1,5 +1,5 @@
-NOTE: Currently, 3D problems only support **first order** or **Weno3** inviscid flux reconstruction, but we are working on higher order. <br>
-We will update this documentation when that is ready.
+NOTE: Currently, 3D problems only support **first order** or **Weno3** inviscid flux reconstruction. <br> 
+We are working on higher orders, and will update this documentation when those are ready.
 
 ## Euler Smooth
 - [Reference source](https://www.sciencedirect.com/science/article/pii/S0021999117307830): note that in the original paper, they used v = -0.5, while we use v = 1 (see IC below)
