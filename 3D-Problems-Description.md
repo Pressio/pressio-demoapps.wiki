@@ -1,4 +1,4 @@
-Currently, 3D problems only support first order or Weno3 inviscid flux reconstruction, but we are working on higher order. <br>
+NOTE: Currently, 3D problems only support **first order** or **Weno3** inviscid flux reconstruction, but we are working on higher order. <br>
 We will update this documentation when that is ready.
 
 ## Euler Smooth
