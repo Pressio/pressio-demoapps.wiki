@@ -1,4 +1,4 @@
-Currently, 3D problems only support first order reconstruction, but we are working on higher order. <br>
+Currently, 3D problems only support first order or Weno3 inviscid flux reconstruction, but we are working on higher order. <br>
 We will update this documentation when that is ready.
 
 ## Euler Smooth
@@ -10,14 +10,14 @@ python create_full_mesh_for.py --problem euler3dsmooth_s3 -n Nx Ny Nz --outDir .
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = pda::InviscidFluxReconstruction::FirstOrder;
+constexpr auto order  = pda::InviscidFluxReconstruction::{FirstOrder,Weno3};
 constexpr auto probId = pda::Euler3d::PeriodicSmooth;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = pda.InviscidFluxReconstruction.FirstOrder
+order   = pda.InviscidFluxReconstruction.{FirstOrder,Weno3}
 problem = pda.createProblem(meshObj, pda.Euler3d.PeriodicSmooth, order)
 ```
 - IC: `\rho = 1 + 0.2*sin(\pi (x+y+z)), u = 1, v = 1, w = 1, p = 1`
@@ -34,14 +34,14 @@ python create_full_mesh_for.py --problem sedov3dsym_s3 -n Nx Ny Nz --outDir ...
 - C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
-constexpr auto order  = pda::InviscidFluxReconstruction::FirstOrder;
+constexpr auto order  = pda::InviscidFluxReconstruction::{FirstOrder,Weno3};
 constexpr auto probId = pda::Euler3d::SedovSymmetry;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
 - Python synopsis:
 ```py
 import pressiodemoapps as pda
-order   = pda.InviscidFluxReconstruction.FirstOrder
+order   = pda.InviscidFluxReconstruction.{FirstOrder,Weno3}
 problem = pda.createProblem(meshObj, pda.Euler3d.SedovSymmetry, order)
 ```
 - IC involves a small spherical region of radius `R = 3. * min(dx, dy)` with high pressure
