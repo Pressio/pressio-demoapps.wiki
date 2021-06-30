@@ -1,7 +1,7 @@
 ## Euler Smooth
 - Mesh:
 ```
-python create_full_mesh_for.py --problem euler2dsmooth_s{3,7} -n Nx Ny --outDir ...
+python create_full_mesh_for.py --problem euler2dsmooth_s{3,5,7} -n Nx Ny --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -26,7 +26,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 - [Reference source](https://www.researchgate.net/publication/260967068_GENASIS_General_Astrophysical_Simulation_System_I_Refinable_Mesh_and_Nonrelativistic_Hydrodynamics)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem sedov2d_s{3,7} -n Nx Ny --outDir ...
+python create_full_mesh_for.py --problem sedov2d_s{3,5,7} -n Nx Ny --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -54,7 +54,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 - Setup taken by combining [source1](https://reader.elsevier.com/reader/sd/pii/S002199911400477X?token=658F08D28B5C7A6A97E6F4478FD494699F3C8DF23970A256F06E501B7B136F9A6A540EEA749F28AC2AF4A6A7993A8517&originRegion=eu-west-1&originCreation=20210611123033) and [source2](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010114000000000000000)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem sedov2dsym_s{3,7} -n Nx Ny --outDir ...
+python create_full_mesh_for.py --problem sedov2dsym_s{3,5,7} -n Nx Ny --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -79,7 +79,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.SedovSymmetry, order)
 ## Riemann
 - Mesh:
 ```
-python create_full_mesh_for.py --problem riemann2d_s{3,7} -n Nx Ny --outDir ...
+python create_full_mesh_for.py --problem riemann2d_s{3,5,7} -n Nx Ny --outDir ...
 ```
 - C++ synopsis:
 ```c++
