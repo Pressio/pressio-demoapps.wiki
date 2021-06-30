@@ -157,7 +157,7 @@ Other details:
 
 - Sample plot of density at `t=0.25` using a 600x150 mesh with Weno3 and SSP3 time integration:
 
-<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_dmr_density.png" width="60%">
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_dmr_density.png" width="80%">
 
 
 ## Wind tunnel with step
