@@ -117,7 +117,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - `x>0.5,  y<0.5`:  `\rho = 1., u = 0, v = 0.7276, p = 1`
     - Time integration is performed for `t \in (0, 0.2)`.
 
-  - IC when icId==2 which is configuration 3 of [this paper](http://www.amsc-ouc.ac.cn/Files/Papers/2016_Don_Hybrid%20Compact-WENO%20finite%20difference%20scheme%20with%20conjugate%20Fourier%20shock%20detection%20algorithm%20for%20hyperbolic%20conservation%20laws.pdf):
+- IC when icId==2 which is configuration 3 of [this paper](http://www.amsc-ouc.ac.cn/Files/Papers/2016_Don_Hybrid%20Compact-WENO%20finite%20difference%20scheme%20with%20conjugate%20Fourier%20shock%20detection%20algorithm%20for%20hyperbolic%20conservation%20laws.pdf):
     - `x>=0.8, y>=0.8`: `\rho = 1.5, u = 0, v = 0, p = 1.5`
     - `x<0.8,  y>=0.8`:  `\rho = 0.5323, u = 1.206, v = 0, p = 0.3`
     - `x<0.8,  y<0.8`: `\rho = 0.138, u = 1.206, v = 1.206, p = 0.029`
