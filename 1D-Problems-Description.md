@@ -1,7 +1,7 @@
 ## Linear advection
 - Mesh:
 ```
-python create_full_mesh_for.py --problem linadv1d_s{3,7} -n N --outDir ...
+python create_full_mesh_for.py --problem linadv1d_s{3,5,7} -n N --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -25,7 +25,7 @@ problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 - [Reference source](https://www.proquest.com/openview/ef6ab9a87e7563ad18e56c2f95f624d8/1?pq-origsite=gscholar&cbl=2032364)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem euler1dsmooth_s{3,7} -n N --outDir ...
+python create_full_mesh_for.py --problem euler1dsmooth_s{3,5,7} -n N --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -50,7 +50,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 - [Reference source](https://iopscience.iop.org/article/10.1086/317361)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem sod1d_s{3,7} -n N --outDir ...
+python create_full_mesh_for.py --problem sod1d_s{3,5,7} -n N --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -76,7 +76,7 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 - [Reference source](https://www.researchgate.net/publication/274407416_Finite_Difference_Hermite_WENO_Schemes_for_Hyperbolic_Conservation_Laws)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem lax1d_s{3,7} -n N --outDir ...
+python create_full_mesh_for.py --problem lax1d_s{3,5,7} -n N --outDir ...
 ```
 - C++ synopsis:
 ```c++
