@@ -125,6 +125,11 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - Time integration is performed for `t \in (0, 0.8)`.
 
 
+- Sample plot of density at `t=0.6` using a 350x350 mesh with Weno3 and SSP3 time integration:
+
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="50%">
+
+
 ## Double Mach reflection
 - NOTE: Currently, this problem only works for first order and Weno3.
 - [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
