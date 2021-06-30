@@ -28,31 +28,37 @@ Other details:
 
 
 ## Sedov Version 1 (full wave simulated, no symmetry exploited)
-- [Reference source](https://www.researchgate.net/publication/260967068_GENASIS_General_Astrophysical_Simulation_System_I_Refinable_Mesh_and_Nonrelativistic_Hydrodynamics)
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem sedov2d_s{3,5,7} -n Nx Ny --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::SedovFull;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler2d.SedovFull, order)
 ```
-- IC is a high pressure concentrated small spherical region of radius `R = 2. * min(dx, dy)`
-  - `r<=R`:  `\rho =1, u = 0, v = 0, p = (\gamma-1)/(pi*R*R)`
-  - `r>R   `: `\rho =1, u = 0, v = 0, p = 5e-5`
+Other details: 
+  - [Reference source](https://www.researchgate.net/publication/260967068_GENASIS_General_Astrophysical_Simulation_System_I_Refinable_Mesh_and_Nonrelativistic_Hydrodynamics)
 
- `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
-- Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
-- Typically, integration is performed for `t \in (0, 1.)`.
+  - IC is a high pressure concentrated small spherical region of radius `R = 2. * min(dx, dy)`
+    - `r<=R`:  `\rho =1, u = 0, v = 0, p = (\gamma-1)/(pi*R*R)`
+    - `r>R   `: `\rho =1, u = 0, v = 0, p = 5e-5`
+
+    `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
+  - Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
+  - Typically, integration is performed for `t \in (0, 1.)`.
+
+- Sample plot of pressure at `t=0.1` using a 200x200 mesh with Weno3 and SSP3 time integration:
+
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="40%">
 
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
