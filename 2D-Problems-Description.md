@@ -150,7 +150,7 @@ order   = # value from pda.InviscidFluxReconstruction # for now, only first orde
 problem = pda.createProblem(meshObj, pda.Euler2d.DoubleMachReflection, order)
 ```
 Other details:
-  - [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
+  - [Reference](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
   - IC is a Mach 10 shock in air tilted by an angle, see page above.
   - Domain is [0.0, 4.0]x[0.0, 1.0]; for BC see link above.
   - Typically, integration is performed for `t \in (0, 0.25)`.
