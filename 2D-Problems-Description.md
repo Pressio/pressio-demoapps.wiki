@@ -53,7 +53,7 @@ Other details:
     - `r>R   `: `\rho =1, u = 0, v = 0, p = 5e-5`
 
     `dx, dy` are the cell widths and the factor of 2 is used to spread the source over 2 cells for numerical reasons, and `r = sqrt(x^2+y^2)` is the distance from the origin.
-  - Domain is [-0.6, 0.6]^2 with homogeneous Neumann BC on all boundaries
+  - Domain is [-1.2, 1.2]^2 with homogeneous Neumann BC on all boundaries
   - Typically, integration is performed for `t \in (0, 1.)`.
 
 - Sample plot of pressure at `t=0.1` using a 200x200 mesh with Weno3 and SSP3 time integration:
