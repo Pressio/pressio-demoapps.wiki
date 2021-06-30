@@ -56,7 +56,7 @@ Other details:
   - Domain is [-1.2, 1.2]^2 with homogeneous Neumann BC on all boundaries
   - Typically, integration is performed for `t \in (0, 1.)`.
 
-- Sample plot of pressure at `t=0.1` using a 200x200 mesh with Weno3 and SSP3 time integration:
+- Sample plot of pressure at `t=0.2` using a 200x200 mesh with Weno3 and SSP3 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="65%">
 
