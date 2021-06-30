@@ -22,7 +22,7 @@ Other details:
   - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
   - Typically, integration is performed for `t \in (0, 2.)`.
 
-- Sample plot of the density field computed at `t=2` for a 100x100 mesh:
+- Sample plot of density at `t=2` using a 100x100 mesh with Weno3 and RK4 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="40%">
 
