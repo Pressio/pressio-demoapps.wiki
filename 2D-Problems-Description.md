@@ -114,7 +114,28 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 
 
 ## Double Mach reflection
-- coming soon
+- [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
+- Mesh:
+```
+python create_full_mesh_for.py --problem doublemach2d_s{3,5} -n Nx Ny --outDir ...
+```
+- C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
+constexpr auto probId = pda::Euler2d::DoubleMachReflection;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+- Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.InviscidFluxReconstruction
+problem = pda.createProblem(meshObj, pda.Euler2d.DoubleMachReflection, order)
+```
+- IC is a Mach 10 shock in air tilted by an angle, see page above.
+- Domain is [0.0, 4.0]x[0.0, 1.0]; for BC see link above.
+- Typically, integration is performed for `t \in (0, 0.25)`.
+
 
 ## Wind tunnel with step
 - coming soon
