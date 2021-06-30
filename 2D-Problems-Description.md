@@ -114,6 +114,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 
 
 ## Double Mach reflection
+- Currently, this problem only works for first order and Weno3.
 - [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
 - Mesh:
 ```
