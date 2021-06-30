@@ -131,28 +131,33 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 
 
 ## Double Mach reflection
-- NOTE: Currently, this problem only works for first order and Weno3.
-- [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
-- Mesh:
+NOTE: Currently, this problem only works for first order and Weno3.
+Mesh:
 ```
 python create_full_mesh_for.py --problem doublemach2d_s{3,5} -n Nx Ny --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/; // for now, only first order and Weno3
 constexpr auto probId = pda::Euler2d::DoubleMachReflection;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction # for now, only first order and Weno3
 problem = pda.createProblem(meshObj, pda.Euler2d.DoubleMachReflection, order)
 ```
-- IC is a Mach 10 shock in air tilted by an angle, see page above.
-- Domain is [0.0, 4.0]x[0.0, 1.0]; for BC see link above.
-- Typically, integration is performed for `t \in (0, 0.25)`.
+Other details:
+  - [Reference source](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010116000000000000000)
+  - IC is a Mach 10 shock in air tilted by an angle, see page above.
+  - Domain is [0.0, 4.0]x[0.0, 1.0]; for BC see link above.
+  - Typically, integration is performed for `t \in (0, 0.25)`.
+
+- Sample plot of density at `t=0.25` using a 600x150 mesh with Weno3 and SSP3 time integration:
+
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_dmr_density.png" width="60%">
 
 
 ## Wind tunnel with step
