@@ -1,25 +1,30 @@
 ## Euler Smooth
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem euler2dsmooth_s{3,5,7} -n Nx Ny --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler2d::PeriodicSmooth;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler2d.PeriodicSmooth, order)
 ```
-- IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
-- Domain is [-1,1]^2 with periodic BC
-- Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
-- Typically, integration is performed for `t \in (0, 2.)`.
+Other details: 
+  - IC: `\rho = 1 + 0.2*sin(\pi (x+y)), u = 1, v = 1, p = 1`
+  - Domain is [-1,1]^2 with periodic BC
+  - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
+  - Typically, integration is performed for `t \in (0, 2.)`.
+
+- Sample plot of the density field computed at `t=2` for a 100x100 mesh:
+
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="40%">
 
 
 ## Sedov Version 1 (full wave simulated, no symmetry exploited)
