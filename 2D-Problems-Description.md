@@ -24,7 +24,7 @@ Other details:
 
 - Sample plot of density at `t=2` using a 100x100 mesh with Weno3 and RK4 time integration:
 
-<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="40%">
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="50%">
 
 
 ## Sedov Version 1 (full wave simulated, no symmetry exploited)
@@ -58,7 +58,7 @@ Other details:
 
 - Sample plot of pressure at `t=0.1` using a 200x200 mesh with Weno3 and SSP3 time integration:
 
-<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="40%">
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="50%">
 
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
