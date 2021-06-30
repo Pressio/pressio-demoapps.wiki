@@ -5,7 +5,7 @@ We are working on higher orders, and will update this documentation when those a
 - [Reference source](https://www.sciencedirect.com/science/article/pii/S0021999117307830): note that in the original paper, they used v = -0.5, while we use v = 1 (see IC below)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem euler3dsmooth_s3 -n Nx Ny Nz --outDir ...
+python create_full_mesh_for.py --problem euler3dsmooth_s{3,5} -n Nx Ny Nz --outDir ...
 ```
 - C++ synopsis:
 ```c++
@@ -29,7 +29,7 @@ problem = pda.createProblem(meshObj, pda.Euler3d.PeriodicSmooth, order)
 ## Sedov (exploit symmetry to simulate only 1/8)
 - Mesh:
 ```
-python create_full_mesh_for.py --problem sedov3dsym_s3 -n Nx Ny Nz --outDir ...
+python create_full_mesh_for.py --problem sedov3dsym_s{3,5} -n Nx Ny Nz --outDir ...
 ```
 - C++ synopsis:
 ```c++
