@@ -135,7 +135,8 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 <br> 
 
 ## Double Mach reflection
-NOTE: Currently, this problem only works for first order and Weno3.
+NOTE: Currently, this problem only works for first order and Weno3 inviscid flux reconstruction.
+
 Mesh:
 ```
 python create_full_mesh_for.py --problem doublemach2d_s{3,5} -n Nx Ny --outDir ...
