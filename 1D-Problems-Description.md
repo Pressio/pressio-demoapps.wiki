@@ -1,8 +1,10 @@
 ## Linear advection
 Mesh:
 ```
-python create_full_mesh_for.py --problem linadv1d_s{3,5,7} -n N --outDir ...
+python create_full_mesh_for.py --problem linadv1d_s<stencilSize> -n <N> --outDir ...
 ```
+where `N` is the number of cells you want and `<stencilSize> = 3,5,7`. 
+
 C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
