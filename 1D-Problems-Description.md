@@ -1,98 +1,100 @@
 ## Linear advection
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem linadv1d_s{3,5,7} -n N --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value of pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Advection1d::PeriodicLinear;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Advection1d.PeriodicLinear, order)
 ```
-- IC: `\phi = sin(\pi x)`
-- Domain is [-1,1] with periodic BC
-- Typically, integration is performed over `t \in (0, 2*k)` where k is 1 or 2 or 3 ...
+Other details:
+  - IC: `\phi = sin(\pi x)`
+  - Domain is [-1,1] with periodic BC
+  - Typically, integration is performed over `t \in (0, 2*k)` where k is 1 or 2 or 3 ...
 
 
 ## Euler Smooth
-- [Reference source](https://www.proquest.com/openview/ef6ab9a87e7563ad18e56c2f95f624d8/1?pq-origsite=gscholar&cbl=2032364)
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem euler1dsmooth_s{3,5,7} -n N --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::PeriodicSmooth;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.PeriodicSmooth, order)
 ```
-- IC: `\rho = 1 + 0.2*sin(\pi x), u = 1, p = 1`
-- Domain is [-1,1] with periodic BC
-- Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
-- Typically, integration is performed over `t \in (0, 2)`.
-
+Other details: 
+  - [Reference](https://www.proquest.com/openview/ef6ab9a87e7563ad18e56c2f95f624d8/1?pq-origsite=gscholar&cbl=2032364)
+  - IC: `\rho = 1 + 0.2*sin(\pi x), u = 1, p = 1`
+  - Domain is [-1,1] with periodic BC
+  - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
+  - Typically, integration is performed over `t \in (0, 2)`.
 
 ## Sod
-- [Reference source](https://iopscience.iop.org/article/10.1086/317361)
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem sod1d_s{3,5,7} -n N --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::Sod;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 ```
-- IC:
-  - `x<=0`: `\rho =1, u= 1, p = 1`
-  - `x>0   `: `\rho =0.125, u= 1, p = 0.1`
-- Domain is [-0.5, 0.5] with homogeneous Neumann BC
-- Typically, integration is performed over `t \in (0, 0.2)`.
-
+Other details:
+  - [Reference](https://iopscience.iop.org/article/10.1086/317361)
+  - IC:
+    - `x<=0`: `\rho =1, u= 1, p = 1`
+    - `x>0   `: `\rho =0.125, u= 1, p = 0.1`
+  - Domain is [-0.5, 0.5] with homogeneous Neumann BC
+  - Typically, integration is performed over `t \in (0, 0.2)`.
 
 ## Lax
-- [Reference source](https://www.researchgate.net/publication/274407416_Finite_Difference_Hermite_WENO_Schemes_for_Hyperbolic_Conservation_Laws)
-- Mesh:
+Mesh:
 ```
 python create_full_mesh_for.py --problem lax1d_s{3,5,7} -n N --outDir ...
 ```
-- C++ synopsis:
+C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
 constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
 constexpr auto probId = pda::Euler1d::Lax;
 auto problem          = pda::createProblemEigen(meshObj, probId, order);
 ```
-- Python synopsis:
+Python synopsis:
 ```py
 import pressiodemoapps as pda
 order   = # value from pda.InviscidFluxReconstruction
 problem = pda.createProblem(meshObj, pda.Euler1d.Lax, order)
 ```
-- IC:
-  - `x<=0`: `\rho = 0.445,  u = 0.698, p = 3.528`
-  - `x>0   `: `\rho = 0.5, u = 0., p = 0.571`
-- Domain is [-5.0, 5.0] with homogeneous Neumann BC
-- Time integration is performed over `t \in (0, 1.3)`.
+Other details: 
+  - [Reference](https://www.researchgate.net/publication/274407416_Finite_Difference_Hermite_WENO_Schemes_for_Hyperbolic_Conservation_Laws)
+  - IC:
+    - `x<=0`: `\rho = 0.445,  u = 0.698, p = 3.528`
+    - `x>0   `: `\rho = 0.5, u = 0., p = 0.571`
+  - Domain is [-5.0, 5.0] with homogeneous Neumann BC
+  - Time integration is performed over `t \in (0, 1.3)`.
