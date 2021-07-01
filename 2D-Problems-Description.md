@@ -23,8 +23,8 @@ Other details:
   - Typically, integration is performed for `t \in (0, 2.)`.
 
 - Representative *density* plot at `t=2` using a 100x100 mesh with Weno3 and RK4 time integration:
-
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="60%">
+
 
 <br> 
 
