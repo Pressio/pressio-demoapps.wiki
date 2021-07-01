@@ -22,7 +22,7 @@ Other details:
   - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x+y - 2 t))`
   - Typically, integration is performed for `t \in (0, 2.)`.
 
-- Sample plot of density at `t=2` using a 100x100 mesh with Weno3 and RK4 time integration:
+- Representative *density* plot at `t=2` using a 100x100 mesh with Weno3 and RK4 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="60%">
 
@@ -57,7 +57,7 @@ Other details:
   - Domain is [-1.2, 1.2]^2 with homogeneous Neumann BC on all boundaries
   - Typically, integration is performed for `t \in (0, 1.)`.
 
-- Sample plot of pressure at `t=0.2` using a 200x200 mesh with Weno3 and SSP3 time integration:
+- Representative *pressure* plot at `t=0.2` using a 200x200 mesh with Weno3 and SSP3 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="60%">
 
@@ -128,7 +128,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - Time integration is performed for `t \in (0, 0.8)`.
 
 
-- Sample plot of density obtained from icId=2 at `t=0.8` using a 250x250 mesh with Weno5, SSP3 time integration:
+- Representative *density* plot at `t=0.8` starting from icId=2 using a 250x250 mesh with Weno5, SSP3 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/main/figures/wiki_2d_riemann_density.png" width="60%">
 
@@ -159,7 +159,7 @@ Other details:
   - Domain is [0.0, 4.0]x[0.0, 1.0]; for BC see link above.
   - Typically, integration is performed for `t \in (0, 0.25)`.
 
-- Sample plot of density at `t=0.25` using a 600x150 mesh with Weno3 and SSP3 time integration:
+- Representative *density* plot at `t=0.25` using a 600x150 mesh with Weno3 and SSP3 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_dmr_density.png" width="80%">
 
