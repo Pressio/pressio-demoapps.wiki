@@ -24,6 +24,7 @@ Other details:
   - Typically, integration is performed over `t \in (0, 2*k)` where k is 1 or 2 or 3 ...
 
 <br>
+
 ## Euler Smooth
 Mesh:
 ```
@@ -52,6 +53,7 @@ Other details:
   - Typically, integration is performed over `t \in (0, 2)`.
 
 <br>
+
 ## Sod
 Mesh:
 ```
@@ -82,6 +84,7 @@ Other details:
 
 
 <br>
+
 ## Lax
 Mesh:
 ```
