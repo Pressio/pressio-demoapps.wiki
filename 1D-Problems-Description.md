@@ -23,7 +23,7 @@ Other details:
   - Domain is [-1,1] with periodic BC
   - Typically, integration is performed over `t \in (0, 2*k)` where k is 1 or 2 or 3 ...
 
-
+<br>
 ## Euler Smooth
 Mesh:
 ```
@@ -51,6 +51,7 @@ Other details:
   - Analytical density at time `t` : `\rho = 1 + 0.2*sin(\pi (x-t))`
   - Typically, integration is performed over `t \in (0, 2)`.
 
+<br>
 ## Sod
 Mesh:
 ```
@@ -79,6 +80,8 @@ Other details:
   - Domain is [-0.5, 0.5] with homogeneous Neumann BC
   - Typically, integration is performed over `t \in (0, 0.2)`.
 
+
+<br>
 ## Lax
 Mesh:
 ```
