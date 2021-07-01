@@ -27,7 +27,7 @@ Other details:
 ## Euler Smooth
 Mesh:
 ```
-python create_full_mesh_for.py --problem euler1dsmooth_s{3,5,7} -n N --outDir ...
+python create_full_mesh_for.py --problem euler1dsmooth_s<stencilSize> -n <N> --outDir ...
 ```
 C++ synopsis:
 ```c++
@@ -52,7 +52,7 @@ Other details:
 ## Sod
 Mesh:
 ```
-python create_full_mesh_for.py --problem sod1d_s{3,5,7} -n N --outDir ...
+python create_full_mesh_for.py --problem sod1d_s<stencilSize> -n <N> --outDir ...
 ```
 C++ synopsis:
 ```c++
@@ -78,7 +78,7 @@ Other details:
 ## Lax
 Mesh:
 ```
-python create_full_mesh_for.py --problem lax1d_s{3,5,7} -n N --outDir ...
+python create_full_mesh_for.py --problem lax1d_s<stencilSize> -n <N> --outDir ...
 ```
 C++ synopsis:
 ```c++
