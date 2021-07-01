@@ -26,6 +26,7 @@ Other details:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_smooth_density.png" width="60%">
 
+<br> 
 
 ## Sedov Version 1 (full wave simulated, no symmetry exploited)
 Mesh:
@@ -60,6 +61,7 @@ Other details:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="60%">
 
+<br> 
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
 Setup taken by combining [source1](https://reader.elsevier.com/reader/sd/pii/S002199911400477X?token=658F08D28B5C7A6A97E6F4478FD494699F3C8DF23970A256F06E501B7B136F9A6A540EEA749F28AC2AF4A6A7993A8517&originRegion=eu-west-1&originCreation=20210611123033) and [source2](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010114000000000000000)
@@ -87,6 +89,7 @@ Other details:
   - Domain is [0.0, 1.2]^2 with reflective BC on `y=0` and `x=0` and homogeneous Neumann for `x=1.2` and `y=1.2`
   - Typically, integration is performed for `t \in (0, 1.)`.
 
+<br> 
 
 ## Riemann
 Mesh:
@@ -129,6 +132,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/main/figures/wiki_2d_riemann_density.png" width="60%">
 
+<br> 
 
 ## Double Mach reflection
 NOTE: Currently, this problem only works for first order and Weno3.
@@ -159,6 +163,7 @@ Other details:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_dmr_density.png" width="80%">
 
+<br> 
 
 ## Wind tunnel with step
 - coming soon
