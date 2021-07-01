@@ -29,6 +29,8 @@ Mesh:
 ```
 python create_full_mesh_for.py --problem euler1dsmooth_s<stencilSize> -n <N> --outDir ...
 ```
+where `N` is the number of cells you want and `<stencilSize> = 3 or 5 or 7`. 
+
 C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
@@ -54,6 +56,8 @@ Mesh:
 ```
 python create_full_mesh_for.py --problem sod1d_s<stencilSize> -n <N> --outDir ...
 ```
+where `N` is the number of cells you want and `<stencilSize> = 3 or 5 or 7`. 
+
 C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
@@ -80,6 +84,8 @@ Mesh:
 ```
 python create_full_mesh_for.py --problem lax1d_s<stencilSize> -n <N> --outDir ...
 ```
+where `N` is the number of cells you want and `<stencilSize> = 3 or 5 or 7`. 
+
 C++ synopsis:
 ```c++
 namespace pda = pressiodemoapps;
