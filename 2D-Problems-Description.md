@@ -128,7 +128,7 @@ problem = pda.createProblem(meshObj, pda.Euler2d.Riemann, order, icId)
     - Time integration is performed for `t \in (0, 0.8)`.
 
 
-- Representative *density* plot at `t=0.8` starting from icId=2 using a 250x250 mesh with Weno5, SSPRK3 time integration:
+- Representative *density* plot at `t=0.8` starting from icId=2 with Weno5, SSPRK3 time integration:
 
 <img src="https://github.com/Pressio/pressio-demoapps/blob/main/figures/wiki_2d_riemann_density.png" width="60%">
 
