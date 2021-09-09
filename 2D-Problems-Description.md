@@ -168,3 +168,39 @@ Other details:
 
 ## Wind tunnel with step
 - coming soon
+
+
+## Shallow water equations
+Mesh:
+
+```
+python create_full_mesh_for.py --problem swe2dSlipWall_s{3,5,7} -n Nx Ny --outDir ...
+
+```
+C++ synopsis:
+
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
+constexpr auto probId = pda::Swe2d::SlipWall;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+
+Python synopsis:
+
+```py
+import pressiodemoapps as pda
+order   = # value from pda.InviscidFluxReconstruction
+problem = pda.createProblem(meshObj, pda.Swe2d.SlipWall, order)
+```
+
+Other details: 
+
+  - Simulates the 2D shallow water equations with conservative variables
+  - IC: ` h = 1 + 1/8 exp( -(x-1)^2 - (y-1)^2) , u = v = 0`
+  - Domain is [-5,5]^2 with slip-wall BCs
+
+- Representative *height* plot as a function of time at `x=y=0` using a 65x65 mesh with Weno5 and RK4 time integration:
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2dswe_height.png" width="60%">
+<br> 
+
