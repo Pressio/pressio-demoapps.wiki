@@ -52,7 +52,7 @@ Other details:
   - `\Omega_2': Rest of domain
   - `Omega_1` : `\rho = 2, u = 0.5, v = 0, p = 2.5`
   - `Omega_2`: `\rho = 1, u = -0.5, v = 0, p = 2.5`
-  - Time integration performed for 50 flow through times, `t \in (0, 50)`.
+  - Time integration performed for 2.5 flow through units, `t \in (0, 50)`.
   - Mach number in `Omega_1` : `M_{\infty} = 0.377964`
   - Mach number in `Omega_2` : `M_{\infty} = 0.267261`
   - This problem is often *unstable* for a standard Galerkin ROM
