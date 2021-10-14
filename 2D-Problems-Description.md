@@ -28,6 +28,41 @@ Other details:
 
 <br> 
 
+## Kelvin Helmholtz
+Mesh:
+```
+python create_full_mesh_for.py --problem euler2dKelvinHelmholtz_s{3,5,7} -n Nx Ny --outDir ...
+```
+C++ synopsis:
+```c++
+namespace pda = pressiodemoapps;
+constexpr auto order  = /*value from pda::InviscidFluxReconstruction*/;
+constexpr auto probId = pda::Euler2d::KelvinHelmholtz;
+auto problem          = pda::createProblemEigen(meshObj, probId, order);
+```
+Python synopsis:
+```py
+import pressiodemoapps as pda
+order   = # value from pda.InviscidFluxReconstruction
+problem = pda.createProblem(meshObj, pda.Euler2d.KelvinHelmholtz, order)
+```
+Other details: 
+  - Domain is `\Omega = \Omega_1 \cup \Omega_2 = [-5,5]^2` with periodic BC
+  - `\Omega_1 = [-5,5] \times [-2 + \cos( 0.8 \pi x) , 2 + \cos(0.8 \pi x)]`
+  - `\Omega_2': Rest of domain
+  - `Omega_1` : `\rho = 2, u = 0.5, v = 0, p = 2.5`
+  - `Omega_2`: `\rho = 1, u = -0.5, v = 0, p = 2.5`
+  - Time integration performed for 50 flow through times, `t \in (0, 50)`.
+  - Mach number in `Omega_1` : `M_{\infty} = 0.377964`
+  - Mach number in `Omega_2` : `M_{\infty} = 0.267261`
+  - This problem is often *unstable* for a standard Galerkin ROM
+- Representative *density* plot at `t=50` using a 256x256 mesh with Weno5 and RK4 time integration:
+<img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_kelvin_helmholtz_density.png" width="60%">
+
+
+<br> 
+
+
 ## Sedov Version 1 (full wave simulated, no symmetry exploited)
 Mesh:
 ```
@@ -62,6 +97,9 @@ Other details:
 <img src="https://github.com/Pressio/pressio-demoapps/blob/develop/figures/wiki_2d_sedov_pressure.png" width="60%">
 
 <br> 
+
+
+
 
 ## Sedov Version 2 (exploit symmetry to simulate only one quadrant)
 Setup taken by combining [source1](https://reader.elsevier.com/reader/sd/pii/S002199911400477X?token=658F08D28B5C7A6A97E6F4478FD494699F3C8DF23970A256F06E501B7B136F9A6A540EEA749F28AC2AF4A6A7993A8517&originRegion=eu-west-1&originCreation=20210611123033) and [source2](http://flash.uchicago.edu/site/flashcode/user_support/flash_ug_devel/node184.html#SECTION010114000000000000000)
