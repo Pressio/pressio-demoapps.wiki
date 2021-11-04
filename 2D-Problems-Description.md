@@ -204,10 +204,6 @@ Other details:
 
 <br> 
 
-## Wind tunnel with step
-- coming soon
-
-
 ## Shallow water equations
 Mesh:
 
