@@ -77,8 +77,8 @@ problem = pda.createProblem(meshObj, pda.Euler1d.Sod, order)
 Other details:
   - [Reference](https://iopscience.iop.org/article/10.1086/317361)
   - IC:
-    - `x<=0`: `\rho =1, u= 1, p = 1`
-    - `x>0   `: `\rho =0.125, u= 1, p = 0.1`
+    - `x<=0`: `\rho =1, u = 0, p = 1`
+    - `x>0   `: `\rho =0.125, u = 0, p = 0.1`
   - Domain is [-0.5, 0.5] with homogeneous Neumann BC
   - Typically, integration is performed over `t \in (0, 0.2)`.
 
